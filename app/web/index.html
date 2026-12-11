@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Catalab</title>
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="catalab.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><img src="../../assets/icon.svg" alt=""><span>Catalab</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="console" role="tab"><i class="ms">&#xeb8e;</i><span data-t="tabConsole">Console</span></button>
+    <button class="tab" data-tab="ports" role="tab"><i class="ms">&#xeb2f;</i><span data-t="tabPorts">Ports</span></button>
+    <button class="tab" data-tab="settings" role="tab"><i class="ms">&#xe8b8;</i><span data-t="tabSettings">Settings</span></button>
+    <button class="tab" data-tab="about" role="tab"><i class="ms">&#xe88e;</i><span data-t="tabAbout">About</span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="view active" id="view-console">
+    <div class="card info">
+      <dl class="facts">
+        <div><dt data-t="model">Model</dt><dd>C9200L-48P-4X</dd></div>
+        <div><dt data-t="hostname">Hostname</dt><dd id="i-host">Switch</dd></div>
+        <div><dt data-t="software">Software</dt><dd>IOS XE 17.9.4a</dd></div>
+        <div><dt data-t="uptime">Uptime</dt><dd id="i-up">0 min</dd></div>
+        <div><dt data-t="portsUp">Ports up</dt><dd id="i-ports">0 / 52</dd></div>
+        <div><dt data-t="config">Config</dt><dd id="i-cfg"><span class="dot"></span><span id="i-cfg-t"></span></dd></div>
+      </dl>
+      <button class="btn danger" id="reset"><i class="ms">&#xf053;</i><span data-t="reset">Reset</span></button>
+    </div>
+    <div class="card term" id="term">
+      <textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Console"></textarea>
+      <div id="screen"><div id="lines"></div><div id="cur"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-ports">
+    <div class="ports-head">
+      <div class="legend">
+        <span><i class="lg g"></i><span data-t="lgFwd">Forwarding</span></span>
+        <span><i class="lg a"></i><span data-t="lgLrn">Listening or learning</span></span>
+        <span><i class="lg a blink"></i><span data-t="lgErr">Err-disabled</span></span>
+      </div>
+      <div class="row">
+        <button class="btn" id="plugall"><i class="ms">&#xe178;</i><span data-t="plugAll">Connect PCs to 1-24</span></button>
+        <button class="btn" id="unplugall"><i class="ms">&#xe16f;</i><span data-t="unplugAll">Unplug all</span></button>
+      </div>
+    </div>
+    <div class="chassis-wrap">
+      <div class="chassis">
+        <div class="model"><b>C9200L-48P-4X</b><span>48 x PoE+ · 4 x SFP+</span></div>
+        <div id="ports"></div>
+        <div id="uplinks"></div>
+      </div>
+    </div>
+    <p class="hint" data-t="portsHint">Click a port to plug or unplug a device.</p>
+  </section>
+
+  <section class="view" id="view-settings">
+    <div class="card settings">
+      <div class="srow">
+        <div><b data-t="language">Language</b><span data-t="languageSub">Interface language</span></div>
+        <div class="seg" id="seg-lang"><button data-v="en">English</button><button data-v="fr">Français</button></div>
+      </div>
+      <div class="srow">
+        <div><b data-t="theme">Theme</b><span data-t="themeSub">Follows Windows by default</span></div>
+        <div class="seg" id="seg-theme"><button data-v="light" data-t="light">Light</button><button data-v="system" data-t="system">System</button><button data-v="dark" data-t="dark">Dark</button></div>
+      </div>
+      <div class="srow">
+        <div><b data-t="textSize">Console text size</b><span data-t="textSizeSub">Size of the console font</span></div>
+        <div class="seg" id="seg-size"><button data-v="13">13</button><button data-v="14">14</button><button data-v="16">16</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-about">
+    <div class="card about">
+      <img src="../../assets/icon.svg" alt="" class="about-icon">
+      <h2>Catalab</h2>
+      <p data-t="aboutLine">Cisco Catalyst C9200L-48P-4X simulator</p>
+      <p class="ver">Version 1.0.0</p>
+      <div class="sig"><img src="../../assets/nova.svg" alt=""><span>NovaFox</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="dlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+    <h3 id="dlg-t" data-t="resetTitle">Reset the switch?</h3>
+    <p data-t="resetBody">The saved config and VLANs are erased and the switch restarts.</p>
+    <div class="row end"><button class="btn" id="dlg-no" data-t="cancel">Cancel</button><button class="btn danger solid" id="dlg-yes" data-t="reset">Reset</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden><i class="ms">&#xe000;</i><span id="toast-t"></span></div>
+
+<script src="catalab.js"></script>
+</body>
+</html>
